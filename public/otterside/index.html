@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Otterside</title>
+<meta name="description" content="The Otterside: a music quiz night at Otters, Corjuem, Goa. Wednesday 9 December 2026, 8 to 11 PM. Free entry.">
+<link rel="icon" href="/otterside/logo.png">
+<meta property="og:title" content="The Otterside">
+<meta property="og:description" content="The music quiz for lovers of the eternal language. Wed 9 Dec, 8 to 11 PM at Otters, Corjuem, Goa. Free entry.">
+<meta property="og:image" content="/otterside/header.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a loud, warm gig poster for a bar quiz night; playful, never corporate.
+   IDEA: a drum skin. Everything radiates from one vibrating circle, the way sound does.
+   PICTURE: a sand drumhead with a live waveform, ripples spreading, six instruments orbiting it.
+   COLOUR and TYPE: strong red field, sand support, near-black ink accent; Futura throughout (Jost fallback).
+   LAYOUT: poster hero, a swipeable timeline of instruments, then the live team line-up and register form. */
+:root{--fut:Futura,"Futura PT",Jost,"Century Gothic",system-ui,sans-serif;--red:#c0262a;--deep:#781512;--sand:#ecd5a6;--sand2:#f6e8c8;--ink:#1d0807;--bg:var(--red);color-scheme:light}
+:root[data-theme=dark]{--red:#b02327;--deep:#64110f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--red);color:var(--sand2);font:16px/1.55 var(--fut);overflow-x:clip}
+h1,h2,h3{font-family:var(--fut);font-weight:800;line-height:1.04;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+
+/* hero */
+.photo{position:relative;min-height:clamp(520px,76vh,720px);display:flex;flex-direction:column;overflow:hidden;background:var(--deep);color:var(--sand2)}
+.ph-bg{position:absolute;inset:0;background:url(/otterside/header.jpg) 18% 42%/cover no-repeat;animation:drift 24s ease-in-out infinite alternate;transform-origin:20% 50%}
+.ph-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,8,7,.25) 0%,rgba(29,8,7,0) 30%,rgba(120,21,18,.35) 48%,rgba(90,14,12,.72) 100%),linear-gradient(180deg,rgba(29,8,7,.45),rgba(29,8,7,0) 26%,rgba(29,8,7,0) 70%,rgba(29,8,7,.5))}
+@keyframes drift{to{transform:scale(1.07)}}
+.ph-in{position:relative;flex:1;display:flex;flex-direction:column;padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(28px,4vw,48px);max-width:1340px;width:100%;margin:0 auto}
+.ph-text{margin:auto 0 0 auto;width:min(56%,640px);padding-top:24px}
+.see{margin:0 0 10px;font-size:clamp(15px,1.6vw,19px);font-weight:600;letter-spacing:.02em;color:var(--sand)}
+.tag{margin:14px 0 0;font-size:clamp(17px,2vw,24px);font-weight:500;line-height:1.3;max-width:22em;color:var(--sand2);text-wrap:balance}
+.strip{position:relative;height:clamp(44px,5vw,64px);flex:none}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.wk{fill:var(--sand2);stroke:#1d0807;stroke-width:2;animation:press 4s ease-in-out infinite}
+@keyframes press{0%,6%,100%{fill:var(--sand2);transform:none}3%{fill:var(--sand);transform:translateY(3px)}}
+.hero{position:relative;padding-top:clamp(32px,4vw,56px);background:radial-gradient(120% 90% at 70% 40%,#d63a35 0%,var(--red) 45%,var(--deep) 100%);overflow:hidden;padding-bottom:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(18px,3vw,36px);grid-column:1/-1}
+.brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,18px)}.word{font-family:var(--fut);font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1;color:var(--sand2);letter-spacing:.01em}
+.logo{width:116px;height:116px;border-radius:26px;background:#ece7dc;display:grid;place-items:center;padding:10px;box-shadow:0 6px 0 var(--ink)}.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.free{background:var(--sand);color:var(--ink);font-weight:700;border-radius:999px;padding:8px 16px;font-size:15px;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 0 var(--ink)}
+.kicker{font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--sand);margin:0 0 6px}
+.title{font-size:clamp(50px,8.6vw,124px);text-shadow:0 4px 30px rgba(29,8,7,.45);color:var(--sand2);letter-spacing:-.02em;text-transform:uppercase;line-height:.9}
+.title span{display:block;color:var(--sand);-webkit-text-stroke:0}
+.title .the{font-size:.34em;color:var(--sand2);letter-spacing:.08em;margin-bottom:.12em}
+.lede{font-size:clamp(17px,1.8vw,19px);max-width:34em;margin:18px 0 22px;color:var(--sand2)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px;padding:0;list-style:none;max-width:520px}
+.facts li{background:rgba(29,8,7,.28);border:1px solid rgba(236,213,166,.35);border-radius:14px;padding:10px 14px}
+.facts b{display:block;font-family:var(--fut);font-weight:700;font-size:22px;line-height:1.05;color:var(--sand);white-space:nowrap}
+.facts small{font-size:14px;opacity:.9}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{min-height:52px;border:0;border-radius:999px;padding:0 28px;background:var(--sand);color:var(--ink);font-weight:700;font-size:18px;box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--sand);border:2px solid var(--sand);box-shadow:none}
+.count{font-weight:600;color:var(--sand)}
+.drum{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:center}
+.drum svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--sand);stroke-width:2;transform-origin:250px 250px;animation:ripple 4.8s linear infinite;opacity:0}
+.ring:nth-child(2){animation-delay:1.2s}.ring:nth-child(3){animation-delay:2.4s}.ring:nth-child(4){animation-delay:3.6s}
+@keyframes ripple{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+.orbit{transform-origin:250px 250px;animation:spin 90s linear infinite}
+.orbit .ic{animation:spin 90s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skin{cursor:pointer;transition:transform .12s;transform-origin:250px 250px}
+.skin.hit{transform:scale(.965)}
+.drum{margin-bottom:28px}.tapnote{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sand);white-space:nowrap;opacity:.9}.tapnote svg{position:static;width:20px;height:20px}
+.pr{transform-box:fill-box;transform-origin:center;animation:tap 1.8s ease-out infinite}.pr2{animation-delay:.9s}
+@keyframes tap{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.orbit .ic{cursor:pointer}.orbit .ic:hover .disc{fill:#94201c}
+.bx{transform-box:fill-box;transform-origin:center}.halo{opacity:0;transition:opacity .2s}
+.ic.live .disc{fill:#1d0807;stroke-width:3}.ic.live .halo{opacity:1}.ic.live:hover .disc{fill:#1d0807}
+.bx.bump{animation:bump .22s ease-out}@keyframes bump{40%{transform:scale(1.14)}}
+.halo{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.tapnote button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--sand);background:transparent;color:var(--sand);font:600 13px var(--fut)}
+
+/* timeline */
+.ages{background:var(--sand);color:var(--ink)}
+.ages h2{font-size:clamp(32px,4.4vw,48px);color:var(--deep)}
+.ages .sub{max-width:40em;margin:8px 0 22px;font-size:17px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.card{flex:0 0 min(78vw,280px);scroll-snap-align:start;background:var(--sand2);border-radius:22px;padding:18px 18px 20px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red);display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font:inherit}
+.card svg{width:100%;height:120px;background:var(--red);border-radius:14px;margin-bottom:6px}
+.card .era{font-weight:700;color:var(--red);font-size:14px}
+.card h3{font-size:27px;color:var(--ink)}
+.card p{margin:0;font-size:15px}
+.card .play{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--deep)}
+.pb{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}.pb::before{content:"";border-left:13px solid var(--sand2);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}.eq i{width:4px;height:5px;background:currentColor;border-radius:2px}
+.card.on .eq i{animation:eq .35s ease-in-out infinite alternate}.card.on .eq i:nth-child(2){animation-delay:.12s}.card.on .eq i:nth-child(3){animation-delay:.24s}.card.on .eq i:nth-child(4){animation-delay:.06s}
+@keyframes eq{to{height:18px}}
+.card.you .pb{background:var(--sand)}.card.you .pb::before{border-left-color:var(--red)}
+.card.on svg{animation:thrum .5s 3}
+@keyframes thrum{20%{transform:translateX(-3px) rotate(-1deg)}40%{transform:translateX(3px) rotate(1deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.card.you{background:var(--red);color:var(--sand2);box-shadow:6px 6px 0 var(--ink)}
+.card.you h3,.card.you .era,.card.you .play{color:var(--sand)}
+.card.you svg{background:var(--deep)}
+.nav{display:flex;gap:10px;justify-content:flex-end}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--sand2);color:var(--ink);font-size:22px;font-weight:700}
+
+/* line-up */
+.line{background:var(--ink);color:var(--sand2)}
+.line .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.line h2{font-size:clamp(32px,4.4vw,48px);color:var(--sand)}
+.status{font-size:15px;opacity:.85;margin:6px 0 18px;min-height:1.5em}
+.teams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.team{background:var(--red);border-radius:18px;padding:14px 16px 16px;position:relative;animation:drop .6s cubic-bezier(.2,1.4,.4,1) both}
+.team:nth-child(3n+2){background:var(--deep)}
+.team .n{font-family:var(--fut);font-size:14px;font-weight:700;color:var(--sand);opacity:.8}
+.team h3{font-size:24px;color:var(--sand2);overflow-wrap:anywhere}
+.team p{margin:4px 0 0;font-size:15px;color:var(--sand)}
+.team .x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--sand);background:transparent;color:var(--sand);font-size:16px}
+@keyframes drop{from{opacity:0;transform:translateY(-18px) scale(.9)}to{opacity:1;transform:none}}
+.empty{border:2px dashed rgba(236,213,166,.45);border-radius:18px;padding:22px;color:var(--sand);text-align:center}
+.form{background:var(--sand);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:8px 8px 0 var(--red)}
+.form h3{font-size:30px;color:var(--deep);margin-bottom:4px}
+.form p{margin:0 0 14px;font-size:15px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+input{width:100%;min-height:48px;font:16px var(--fut);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--sand2);color:var(--ink)}
+.mem{display:grid;gap:8px}
+.mrow{display:flex;gap:8px}
+.mrow button{flex:none;width:48px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:18px}
+.add{margin-top:10px;background:none;border:0;color:var(--deep);font-weight:700;min-height:44px;padding:0;text-decoration:underline}
+.form .btn{width:100%;margin-top:14px;background:var(--red);color:var(--sand2)}
+.msg{margin-top:12px;font-weight:600;min-height:1.4em}
+.msg.err{color:var(--red)}
+.form.locked input,.form.locked .btn,.form.locked .add{opacity:.55;pointer-events:none}
+footer{background:var(--deep);color:var(--sand);text-align:center;padding:26px 16px 34px;font-size:15px}
+footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;color:var(--sand2)}
+
+@media(max-width:860px){.line .wrap{grid-template-columns:minmax(0,1fr)}.form{order:-1}}
+@media(max-width:700px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .drum{width:min(88vw,400px);order:0}
+ .copy{order:1}
+ .logo{width:72px;height:72px;border-radius:18px;padding:8px}
+ .facts b{font-size:19px}
+ .title{font-size:min(15vw,64px)}
+ .ph-text{width:64%}
+ .see{font-size:13px;white-space:nowrap}
+ .ph-bg{background-position:22% 40%}
+ .photo{min-height:560px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ring{opacity:.35}}
+</style>
+</head>
+<body>
+
+<header class="photo" id="top">
+ <div class="ph-bg" aria-hidden="true"></div>
+ <div class="ph-in">
+  <div class="top">
+   <div class="brand"><div class="logo"><img src="/otterside/logo.png" alt=""></div><span class="word">Otters</span></div>
+   <div class="free">Free entry</div>
+  </div>
+  <div class="ph-text">
+   <p class="see">See you on Wednesday 9 December</p>
+   <h1 class="title"><span class="the">The</span>Otter<span>side</span></h1>
+   <p class="tag">The music quiz for lovers of the eternal language</p>
+  </div>
+ </div>
+ <div class="strip" id="strip" aria-hidden="true"><svg id="stripsvg"></svg></div>
+</header>
+<section class="band hero">
+ <div class="wrap">
+  <div class="copy">
+   <p class="kicker">A music quiz night at Otters, Corjuem, Goa</p>
+   <p class="lede">From the first bone flute to the grand piano, from the lyre and the Yazh to the drums of Africa. Forty thousand years of music, one night, one question at a time. Because whatever you listen to, it vibrates inside all of us.</p>
+   <ul class="facts">
+    <li><b>Wed 9 Dec</b><small>2026</small></li>
+    <li><b>8 to 11 PM</b><small>Quiz from 8 sharp</small></li>
+   </ul>
+   <div class="cta">
+    <button class="btn" id="goReg">Register your team</button>
+    <a class="btn ghost" href="#lineup" style="display:inline-flex;align-items:center;text-decoration:none">See who's in</a>
+   </div>
+  </div>
+  <div class="drum" id="drum">
+   <svg viewBox="0 0 500 500" aria-label="A drum skin vibrating with sound waves, ringed by ancient and modern instruments">
+    <g><circle class="ring" cx="250" cy="250" r="180"/><circle class="ring" cx="250" cy="250" r="180"/><circle class="ring" cx="250" cy="250" r="180"/><circle class="ring" cx="250" cy="250" r="180"/></g>
+    <g class="orbit" id="orbit"></g>
+    <g class="skin" id="skin" role="button" tabindex="0" aria-label="Play the drum">
+     <circle cx="250" cy="258" r="132" fill="#1d0807" opacity=".35"/>
+     <circle cx="250" cy="250" r="132" fill="var(--sand)"/>
+     <circle cx="250" cy="250" r="132" fill="none" stroke="#1d0807" stroke-width="10"/>
+     <circle cx="250" cy="250" r="118" fill="none" stroke="#c0262a" stroke-width="3" stroke-dasharray="4 10"/>
+     <path id="wave" d="" fill="none" stroke="#c0262a" stroke-width="6" stroke-linecap="round"/>
+     <g class="pulse" aria-hidden="true"><circle cx="250" cy="318" r="9" fill="#781512"/><circle class="pr" cx="250" cy="318" r="9" fill="none" stroke="#781512" stroke-width="3"/><circle class="pr pr2" cx="250" cy="318" r="9" fill="none" stroke="#781512" stroke-width="3"/></g>
+    </g>
+   </svg>
+   <div class="tapnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="mixnote">Switch instruments on to build a mix</span><button type="button" id="mixstop" hidden>Stop</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ages" id="ages">
+ <div class="wrap">
+  <h2>Music through the ages</h2>
+  <p class="sub">Your quiz runs along this road. Press play on each one, then swipe on through time.</p>
+  <div class="rail" id="rail"></div>
+  <div class="nav"><button id="prev" aria-label="Previous">&#8592;</button><button id="next" aria-label="Next">&#8594;</button></div>
+ </div>
+</section>
+
+<section class="band line" id="lineup">
+ <div class="wrap">
+  <div>
+   <h2>The line-up</h2>
+   <p class="status" id="status">Loading the teams…</p>
+   <ul class="teams" id="teams"></ul>
+  </div>
+  <form class="form" id="reg" novalidate>
+   <h3>Register your team</h3>
+   <p>Free, and takes ten seconds. Your team appears on this poster the moment you hit the button.</p>
+   <label for="tname">Team name</label>
+   <input id="tname" maxlength="40" autocomplete="off" placeholder="The Lyre Liars">
+   <label for="m0">Team members (up to 3)</label>
+   <div class="mem" id="mem"></div>
+   
+   <button class="btn" type="submit" id="send">Count us in</button>
+   <div class="msg" id="msg" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer><b>The Otterside</b>Wednesday 9 December 2026 · 8 to 11 PM · Otters, Corjuem, Goa · Free entry</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- sound ---------- */
+let ac=null,unlocked=false;
+let bus=null;
+const ctx=()=>{try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const k=ac.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=4;bus=ac.createGain();bus.gain.value=.9;bus.connect(k).connect(ac.destination)}}catch(e){ac=null}return ac};
+function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlock(){if(unlocked)return;unlocked=true;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{const a=new Audio(silentWav());a.loop=true;a.volume=0.01;a.setAttribute('playsinline','');const p=a.play();p&&p.catch(()=>{})}catch(e){}
+ const c=ctx();if(c){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}}
+async function play(k){unlock();const c=ctx();if(!c)return;if(c.state!=='running'){try{await c.resume()}catch(e){}}S[k]()}
+['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{once:true,passive:true}));
+function env(g,t,a,d,peak){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+function tone(type,f,a,d,peak,t0=0,vib=0){const c=ctx();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=vib;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+a+d)}
+ env(g,t,a,d,peak);o.connect(g).connect(bus);o.start(t);o.stop(t+a+d+.05)}
+function drum(f=90,t0=0,peak=.9){const c=ctx();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*2.2,t);o.frequency.exponentialRampToValueAtTime(f,t+.12);env(g,t,.005,.5,peak);o.connect(g).connect(bus);o.start(t);o.stop(t+.6)}
+function pluck(f,t0=0,bright=1){tone('triangle',f,.004,1.4,.35,t0);tone('sine',f*2,.004,.6,.12*bright,t0);tone('sine',f*3,.004,.3,.06*bright,t0)}
+const S={
+ flute:()=>{[523,587,659,784].forEach((f,i)=>tone('sine',f,.08,.32,.22,i*.28,6))},
+ drums:()=>{[[110,0],[150,.18],[150,.3],[95,.48],[150,.66],[110,.78]].forEach(([f,t])=>drum(f,t,.8))},
+ lyre:()=>{[262,330,392,523].forEach((f,i)=>pluck(f,i*.16,.6))},
+ yazh:()=>{[294,330,370,440,494].forEach((f,i)=>pluck(f,i*.13,.9))},
+ santoor:()=>{[587,659,784,880,784,659].forEach((f,i)=>{pluck(f,i*.09,1.4);pluck(f*1.003,i*.09+.01,1)})},
+ piano:()=>{[[262,330,392],[349,440,523],[392,494,587]].forEach((ch,i)=>ch.forEach(f=>{tone('triangle',f,.005,1.2,.14,i*.4);tone('sine',f*2,.005,.5,.05,i*.4)}))},
+ you:()=>{drum(60,0,1);drum(55,.22,.7);drum(60,.9,1);drum(55,1.12,.7)}
+};
+
+/* ---------- instruments ---------- */
+const ICON={
+ flute:'<g transform="rotate(-25 50 50)"><rect x="8" y="42" width="84" height="16" rx="8" fill="#ecd5a6"/><circle cx="8" cy="50" r="10" fill="#ecd5a6"/><circle cx="92" cy="50" r="10" fill="#ecd5a6"/>'+[30,44,58,72].map(x=>`<circle cx="${x}" cy="50" r="3.6" fill="#1d0807"/>`).join('')+'</g>',
+ drums:'<path d="M28 30h44l-8 30 8 30H28l8-30z" fill="#ecd5a6"/><ellipse cx="50" cy="30" rx="22" ry="7" fill="#f6e8c8" stroke="#1d0807" stroke-width="3"/><path d="M30 34l40 20M70 34L30 54M30 54l40 20M70 54L30 74" stroke="#1d0807" stroke-width="2" opacity=".6"/>',
+ lyre:'<path d="M26 82c-6-30 2-56 14-66M74 82c6-30-2-56-14-66" stroke="#ecd5a6" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30 26h40" stroke="#ecd5a6" stroke-width="6" stroke-linecap="round"/><rect x="22" y="78" width="56" height="10" rx="4" fill="#ecd5a6"/>'+[38,46,54,62].map(x=>`<path d="M${x} 28V78" stroke="#f6e8c8" stroke-width="1.6"/>`).join(''),
+ yazh:'<path d="M18 84Q22 30 70 14" stroke="#ecd5a6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 14q14 0 12 14" stroke="#ecd5a6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M18 84h56q8-2 6-12" fill="#ecd5a6"/>'+[[30,50],[40,38],[50,29],[60,22]].map(([x,y])=>`<path d="M${x} ${y}V84" stroke="#f6e8c8" stroke-width="1.6"/>`).join(''),
+ santoor:'<path d="M14 72L30 30h40l16 42z" fill="#ecd5a6"/>'+[38,46,54,62].map(y=>`<path d="M${22+(72-y)*.38} ${y}H${78-(72-y)*.38}" stroke="#1d0807" stroke-width="1.6"/>`).join('')+'<path d="M38 22l10 12M62 22l-10 12" stroke="#f6e8c8" stroke-width="3" stroke-linecap="round"/>',
+ piano:'<rect x="12" y="30" width="76" height="44" rx="4" fill="#f6e8c8"/>'+[1,2,3,4,5,6].map(i=>`<path d="M${12+i*76/7} 30V74" stroke="#1d0807" stroke-width="1.4"/>`).join('')+[1,2,4,5,6].map(i=>`<rect x="${12+i*76/7-4}" y="30" width="8" height="26" fill="#1d0807"/>`).join(''),
+ you:'<path d="M50 82C20 60 14 46 20 34c6-12 22-14 30 0 8-14 24-12 30 0 6 12 0 26-30 48z" fill="#ecd5a6"/><path d="M18 50h16l6-10 8 22 6-14 4 2h24" stroke="#c0262a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+const ERA=[
+ {k:'flute',era:'About 40,000 years ago · Ice Age Europe',name:'The bone flute',txt:'Carved from vulture bone and mammoth ivory, with finger holes you can still play. The oldest instruments we have ever found.'},
+ {k:'drums',era:'Africa · as old as rhythm itself',name:'The drums',txt:'From the djembe of West Africa to talking drums that carried messages between villages. Every beat you have ever danced to starts here.'},
+ {k:'lyre',era:'About 4,500 years ago · Ur, Mesopotamia',name:'The lyre',txt:'Royal lyres crowned with bulls’ heads, buried with the kings of Ur. Strings stretched over a box, and the idea spread across the ancient world.'},
+ {k:'yazh',era:'About 2,000 years ago · Tamilakam',name:'The Yazh',txt:'The arched harp sung of in Sangam poetry, its neck carved like a mythical yali. Tamil musicians tuned it to scales still heard today.'},
+ {k:'santoor',era:'Persia to Kashmir',name:'The santoor',txt:'A hundred strings struck with walnut hammers instead of plucked. That one idea, hitting a string, set music on the road to the piano.'},
+ {k:'piano',era:'Around 1700 · Florence',name:'The piano',txt:'Bartolomeo Cristofori put hammers on keys and let you play soft and loud. Every chart-topper since has passed through its eighty-eight keys.'},
+ {k:'you',era:'Right now · everywhere',name:'You',txt:'Your heart keeps a beat, your voice is a string, your chest is a drum. Music is universal because it already vibrates inside all of us.'}
+];
+const rail=$('#rail');
+rail.innerHTML=ERA.map((e,i)=>`<button type="button" class="card${e.k==='you'?' you':''}" data-k="${e.k}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ICON[e.k]}</svg><span class="era">${e.era}</span><h3>${e.name}</h3><p>${e.txt}</p><span class="play"><span class="pb"></span><span class="eq"><i></i><i></i><i></i><i></i></span></span></button>`).join('');
+const ring=c=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('on'),1600)};
+rail.addEventListener('click',ev=>{const c=ev.target.closest('.card');if(!c)return;play(c.dataset.k);ring(c);kick(1)});
+const step=d=>{const c=rail.querySelector('.card');rail.scrollBy({left:d*((c?c.offsetWidth:280)+16),behavior:'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+/* orbit of instruments around the drum */
+const orbit=$('#orbit'),six=ERA.slice(0,6);
+orbit.innerHTML=six.map((e,i)=>{const a=i/6*Math.PI*2-Math.PI/2,x=250+Math.cos(a)*205,y=250+Math.sin(a)*205;
+ return `<g transform="translate(${x-34} ${y-34})"><g class="ic" data-k="${e.k}" role="button" tabindex="0" aria-pressed="false" aria-label="Add ${e.name} to the mix"><g class="bx"><circle class="halo" cx="34" cy="34" r="42" fill="none" stroke="#ecd5a6" stroke-width="3" stroke-dasharray="6 7"/><circle class="disc" cx="34" cy="34" r="34" fill="#781512" stroke="#ecd5a6" stroke-width="2"/><svg x="8" y="8" width="52" height="52" viewBox="0 0 100 100">${ICON[e.k]}</svg></g></g></g>`}).join('');
+
+/* mixer: each instrument in the wheel loops a part, all in time and in key */
+const STEP=60/96/2,CH=[[220,262,330],[175,220,262],[262,330,392],[196,247,294]];
+const PART={
+ drums:(s,t)=>{if(s===0||s===4)drum(70,t,.9);if(s===2||s===6)drum(150,t,.5);if(s===3||s===7)drum(200,t,.25)},
+ flute:(s,t,c)=>{const f=[c[2]*2,0,0,c[1]*2,0,0,c[0]*2,c[2]*2][s];if(f)tone('sine',f,.05,STEP*1.5,.12,t,5)},
+ lyre:(s,t,c)=>{if(s%2===0)pluck(c[(s/2)%3],t,.5)},
+ yazh:(s,t,c)=>{if(s===1||s===5)pluck(c[s===1?1:2]*2,t,.8)},
+ santoor:(s,t,c)=>{tone('triangle',c[s%3]*4,.003,.3,.05,t)},
+ piano:(s,t,c)=>{if(s===0)c.forEach(f=>{tone('triangle',f,.005,STEP*7,.09,t);tone('sine',f*2,.005,STEP*3,.03,t)})}
+};
+const mix=new Set();let seq=0,nextT=0,clock=null;
+const mixnote=$('#mixnote'),mixstop=$('#mixstop');
+function tick(){const c=ctx();if(!c)return;
+ while(nextT<c.currentTime+.12){const s=seq%8,ch=CH[Math.floor(seq/8)%4],off=Math.max(0,nextT-c.currentTime);
+  mix.forEach(k=>PART[k](s,off,ch));setTimeout(()=>beat(s),off*1000);nextT+=STEP;seq++}}
+function beat(s){if(!mix.size)return;kick(s%4===0?.45:.15);
+ orbit.querySelectorAll('.ic.live .bx').forEach(b=>{b.classList.remove('bump');b.getBoundingClientRect();b.classList.add('bump')})}
+function showMix(){orbit.querySelectorAll('.ic').forEach(g=>{const on=mix.has(g.dataset.k);g.classList.toggle('live',on);g.setAttribute('aria-pressed',on);
+  const n=(ERA.find(e=>e.k===g.dataset.k)||{}).name;g.setAttribute('aria-label',(on?'Remove ':'Add ')+n+(on?' from':' to')+' the mix')});
+ mixnote.textContent=mix.size?`${mix.size} in the mix`:'Switch instruments on to build a mix';mixstop.hidden=!mix.size}
+async function toggle(k){unlock();const c=ctx();if(!c)return;if(c.state!=='running'){try{await c.resume()}catch(e){}}
+ if(mix.has(k))mix.delete(k);else mix.add(k);
+ if(mix.size&&!clock){seq=0;nextT=c.currentTime+.06;tick();clock=setInterval(tick,25)}
+ if(!mix.size&&clock){clearInterval(clock);clock=null}
+ showMix();kick(.6)}
+orbit.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)toggle(g.dataset.k)});
+orbit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-k]');if(g){e.preventDefault();toggle(g.dataset.k)}}});
+mixstop.addEventListener('click',()=>{mix.clear();if(clock){clearInterval(clock);clock=null}showMix()});
+/* live waveform on the drum skin */
+const wave=$('#wave');let energy=.35,ph=0;
+const kick=v=>{energy=Math.min(1.6,energy+v)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){ph+=.09;energy+=(0.35-energy)*.03;let d='';
+ for(let i=0;i<=60;i++){const x=150+i*200/60,u=i/60,w=Math.sin(u*Math.PI);
+  const y=250+w*energy*(Math.sin(u*18+ph)*26+Math.sin(u*7-ph*1.3)*14)*.9;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ wave.setAttribute('d',d);if(!reduce)requestAnimationFrame(frame)}
+frame();
+const skin=$('#skin');
+const hit=()=>{unlock();const c=ctx();if(c&&c.state!=='running')c.resume().then(()=>drum(80,0,1),()=>{});else drum(80,0,1);kick(1.1);skin.classList.add('hit');setTimeout(()=>skin.classList.remove('hit'),120)};
+skin.addEventListener('click',hit);skin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}});
+
+
+/* keyboard strip along the foot of the header photo */
+const strip=$('#strip'),ss=$('#stripsvg');
+function drawStrip(){const W=strip.clientWidth,H=strip.clientHeight;if(!W)return;
+ const kw=Math.max(26,Math.min(44,W/32)),n=Math.ceil(W/kw)+1;let k='';
+ for(let i=0;i<n;i++)k+=`<rect class="wk" x="${(i*kw).toFixed(1)}" y="0" width="${kw.toFixed(1)}" height="${H+6}" rx="3" style="animation-delay:${(i*.07).toFixed(2)}s"/>`;
+ for(let i=0;i<n;i++)if([0,1,3,4,5].includes(i%7))k+=`<rect x="${(i*kw+kw*.68).toFixed(1)}" y="0" width="${(kw*.64).toFixed(1)}" height="${(H*.6).toFixed(1)}" rx="2" fill="#1d0807"/>`;
+ ss.setAttribute('viewBox',`0 0 ${W} ${H}`);ss.innerHTML=k}
+const stripRO=new ResizeObserver(drawStrip);stripRO.observe(strip);
+/* ---------- form ---------- */
+const mem=$('#mem');let mc=0;
+function addMember(v=''){if(mem.children.length>=3)return;const i=mc++;const r=document.createElement('div');r.className='mrow';
+ r.innerHTML=`<input id="m${i}" maxlength="30" autocomplete="off" placeholder="Member name" aria-label="Member name"><button type="button" aria-label="Clear this member">×</button>`;
+ r.querySelector('input').value=v;r.querySelector('button').onclick=()=>{const i=r.querySelector('input');i.value='';i.focus()};mem.appendChild(r);return r}
+for(let i=0;i<3;i++)addMember();
+
+$('#goReg').onclick=()=>{$('#lineup').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#tname').focus({preventScroll:true}),500);play('flute')};
+
+/* ---------- live line-up (served by /api/otterside/teams) ---------- */
+const API='/api/otterside/teams';
+const list=$('#teams'),status=$('#status'),msg=$('#msg'),form=$('#reg');
+const adminKey=new URLSearchParams(location.search).get('admin')||'';
+let isAdmin=false,teams=[],known=new Set(),first=true,open=true;
+function render(){
+ if(!teams.length){list.innerHTML='<li class="empty">No teams yet. Be the first name on the poster.</li>';return}
+ list.innerHTML=teams.map((t,i)=>{const m=Array.isArray(t.members)?t.members.filter(x=>typeof x==='string').slice(0,8):[];
+  return `<li class="team" data-id="${esc(t.id)}" style="animation-delay:${first?i*60:0}ms"><span class="n">Team ${i+1}</span><h3>${esc(String(t.name||'Unnamed').slice(0,40))}</h3><p>${m.length?esc(m.map(s=>s.slice(0,30)).join(' · ')):'Members to be announced'}</p>${isAdmin?`<button class="x" data-del="${esc(t.id)}" aria-label="Remove team">×</button>`:''}</li>`}).join('');
+ first=false}
+function lock(text){form.classList.add('locked');msg.className='msg';msg.textContent=text}
+function unlockForm(){form.classList.remove('locked')}
+async function load(){
+ try{const r=await fetch(API+(adminKey?'?admin='+encodeURIComponent(adminKey):''),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);const d=await r.json();
+  const fresh=(d.teams||[]).filter(t=>!known.has(t.id));(d.teams||[]).forEach(t=>known.add(t.id));
+  const wasFirst=first;teams=d.teams||[];isAdmin=!!d.admin;open=d.open!==false;render();
+  if(!open)lock(d.closedMessage||'Registration is closed. See you on the night!');else if(form.classList.contains('locked'))unlockForm();
+  status.textContent=teams.length?'Live: new teams pop up here as they register.':'Live: waiting for the first team.';
+  if(!wasFirst&&fresh.length)kick(.8);
+ }catch(e){status.textContent='The line-up could not be loaded right now.'}}
+list.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!isAdmin)return;
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='?';b.setAttribute('aria-label','Tap again to remove');return}
+ try{const r=await fetch(API+'?admin='+encodeURIComponent(adminKey)+'&id='+encodeURIComponent(b.dataset.del),{method:'DELETE'});if(!r.ok)throw 0;known.delete(b.dataset.del);load()}
+ catch(err){status.textContent='Could not remove that team. Try again.'}});
+
+form.addEventListener('submit',async e=>{e.preventDefault();if(!open)return;
+ const name=$('#tname').value.trim().replace(/\s+/g,' ');
+ const members=[...mem.querySelectorAll('input')].map(i=>i.value.trim().replace(/\s+/g,' ')).filter(Boolean).slice(0,3);
+ msg.className='msg err';
+ if(name.length<2){msg.textContent='Give your team a name first.';$('#tname').focus();return}
+ if(!members.length){msg.textContent='Add at least one team member.';mem.querySelector('input').focus();return}
+ if(teams.some(t=>String(t.name||'').toLowerCase()===name.toLowerCase())){msg.textContent='That team name is taken. Try another.';return}
+ const btn=$('#send');btn.disabled=true;btn.textContent='Adding you…';
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,members})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){msg.className='msg err';msg.textContent=d.error||'That did not go through. Please try again.';if(r.status===403)lock(msg.textContent)}
+  else{msg.className='msg';msg.textContent=`You're in, ${name}! See you on the 9th.`;play('piano');kick(1.4);
+   $('#tname').value='';mem.innerHTML='';for(let i=0;i<3;i++)addMember();load()}
+ }catch(err){msg.className='msg err';msg.textContent='That did not go through. Please try again.'}
+ btn.disabled=false;btn.textContent='Count us in'});
+
+render();status.textContent='Loading the teams…';load();
+setInterval(()=>{if(!document.hidden)load()},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>

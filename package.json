@@ -1,0 +1,10 @@
+{
+  "name": "sarat-personal",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "@vercel/edge-config": "^1.5.1"
+  }
+}
