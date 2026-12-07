@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Otterside</title>
-<meta name="description" content="The Otterside: a music quiz night at Otters, Corjuem, Goa. Wednesday 9 December 2026, 8 to 11 PM. Free entry.">
+<meta name="description" content="The Otterside: a music quiz night at Otters, Corjuem, Goa. Saturday 12 December 2026, 7:30 to 9:30 PM. Free entry.">
 <link rel="icon" href="/otterside/logo.png">
 <meta property="og:title" content="The Otterside">
-<meta property="og:description" content="The music quiz for lovers of the eternal language. Wed 9 Dec, 8 to 11 PM at Otters, Corjuem, Goa. Free entry.">
+<meta property="og:description" content="The music quiz for lovers of the eternal language. Sat 12 Dec, 7:30 to 9:30 PM at Otters, Corjuem, Goa. Free entry.">
 <meta property="og:image" content="/otterside/header.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,6 +136,8 @@ input{width:100%;min-height:48px;font:16px var(--fut);border:2px solid var(--ink
 .form.locked input,.form.locked .btn,.form.locked .add{opacity:.55;pointer-events:none}
 footer{background:var(--deep);color:var(--sand);text-align:center;padding:26px 16px 34px;font-size:15px}
 footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;color:var(--sand2)}
+.invite{margin-top:20px}
+.imsg{margin:12px 0 0;min-height:1.4em;font-weight:600;color:var(--sand2)}
 
 @media(max-width:860px){.line .wrap{grid-template-columns:minmax(0,1fr)}.form{order:-1}}
 @media(max-width:700px){
@@ -163,7 +165,7 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
    <div class="free">Free entry</div>
   </div>
   <div class="ph-text">
-   <p class="see">See you on Wednesday 9 December</p>
+   <p class="see">See you on Saturday 12 December</p>
    <h1 class="title"><span class="the">The</span>Otter<span>side</span></h1>
    <p class="tag">The music quiz for lovers of the eternal language</p>
   </div>
@@ -176,8 +178,8 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
    <p class="kicker">A music quiz night at Otters, Corjuem, Goa</p>
    <p class="lede">From the first bone flute to the grand piano, from the lyre and the Yazh to the drums of Africa. Forty thousand years of music, one night, one question at a time. Because whatever you listen to, it vibrates inside all of us.</p>
    <ul class="facts">
-    <li><b>Wed 9 Dec</b><small>2026</small></li>
-    <li><b>8 to 11 PM</b><small>Quiz from 8 sharp</small></li>
+    <li><b>Sat 12 Dec</b><small>2026</small></li>
+    <li><b>7:30 to 9:30 PM</b><small>Quiz from 7:30 sharp</small></li>
    </ul>
    <div class="cta">
     <button class="btn" id="goReg">Register your team</button>
@@ -232,7 +234,9 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
  </div>
 </section>
 
-<footer><b>The Otterside</b>Wednesday 9 December 2026 · 8 to 11 PM · Otters, Corjuem, Goa · Free entry</footer>
+<footer><b>The Otterside</b>Saturday 12 December 2026 · 7:30 to 9:30 PM · Otters, Corjuem, Goa · Free entry
+ <div class="invite"><button class="btn" type="button" id="invite">Invite friends</button><p class="imsg" id="imsg" role="status"></p></div>
+</footer>
 
 <script>
 {
@@ -396,10 +400,17 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!open)return;
  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,members})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok){msg.className='msg err';msg.textContent=d.error||'That did not go through. Please try again.';if(r.status===403)lock(msg.textContent)}
-  else{msg.className='msg';msg.textContent=`You're in, ${name}! See you on the 9th.`;play('piano');kick(1.4);
+  else{msg.className='msg';msg.textContent=`You're in, ${name}! See you on the 12th.`;play('piano');kick(1.4);
    $('#tname').value='';mem.innerHTML='';for(let i=0;i<3;i++)addMember();load()}
  }catch(err){msg.className='msg err';msg.textContent='That did not go through. Please try again.'}
  btn.disabled=false;btn.textContent='Count us in'});
+
+const imsg=$('#imsg');
+$('#invite').onclick=async()=>{const url=location.origin+location.pathname,data={title:'The Otterside',text:'Music quiz night at Otters, Corjuem, Goa. Sat 12 Dec, 7:30 to 9:30 PM. Free entry. Bring a team!',url};
+ if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);imsg.textContent='Link copied. Send it to your friends!'}
+ catch(e){window.prompt('Copy this link and send it to your friends:',url)}
+ clearTimeout(imsg._t);imsg._t=setTimeout(()=>imsg.textContent='',4000)};
 
 render();status.textContent='Loading the teams…';load();
 setInterval(()=>{if(!document.hidden)load()},10000);
