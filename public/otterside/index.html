@@ -42,7 +42,9 @@ button{font:inherit;cursor:pointer}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(18px,3vw,36px);grid-column:1/-1}
 .brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,18px)}.word{font-family:var(--fut);font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1;color:var(--sand2);letter-spacing:.01em}
-.logo{width:116px;height:116px;border-radius:26px;background:#ece7dc;display:grid;place-items:center;padding:10px;box-shadow:0 6px 0 var(--ink)}.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo{height:clamp(64px,8vw,96px);border-radius:22px;background:#f1eadf;display:grid;place-items:center;padding:10px 16px;box-shadow:0 6px 0 var(--ink)}
+.logo.otl{width:calc(clamp(64px,8vw,96px)*2.6)}
+.logo.gtl{width:calc(clamp(64px,8vw,96px)*1.75);background:var(--sand2);transform:rotate(3deg)}.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .free{background:var(--sand);color:var(--ink);font-weight:700;border-radius:999px;padding:8px 16px;font-size:15px;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 0 var(--ink)}
 .invited{margin:0 0 4px;font-size:clamp(14px,1.5vw,16px);font-weight:500;font-style:italic;letter-spacing:.03em;color:var(--sand2);opacity:.9}
 .kicker{font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--sand);margin:0 0 6px}
@@ -53,6 +55,7 @@ button{font:inherit;cursor:pointer}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px;padding:0;list-style:none;max-width:520px}
 .facts li{background:rgba(29,8,7,.28);border:1px solid rgba(236,213,166,.35);border-radius:14px;padding:10px 14px}
 .facts b{display:block;font-family:var(--fut);font-weight:700;font-size:22px;line-height:1.05;color:var(--sand);white-space:nowrap}
+.facts li.wide{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--sand);color:var(--ink);border-color:var(--ink)}.facts li.wide b{color:var(--deep)}.facts li.wide small{font-weight:600;opacity:1}
 .facts small{font-size:14px;opacity:.9}
 .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .btn{min-height:52px;border:0;border-radius:999px;padding:0 28px;background:var(--sand);color:var(--ink);font-weight:700;font-size:18px;box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
@@ -132,6 +135,7 @@ input{width:100%;min-height:48px;font:16px var(--fut);border:2px solid var(--ink
 .msg.err{color:var(--red)}
 .form.locked input,.form.locked .btn:not(.inv),.form.locked .add{opacity:.55;pointer-events:none}
 footer{background:var(--deep);color:var(--sand);text-align:center;padding:26px 16px 34px;font-size:15px}
+footer .host{display:block;margin-top:6px;font-weight:600;color:var(--sand2)}
 footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;color:var(--sand2)}
 .invite{margin-top:18px;padding-top:16px;border-top:2px dashed rgba(29,8,7,.3)}
 .invite p{margin:0 0 8px;font-weight:600}
@@ -145,7 +149,8 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
  .drum{width:min(88vw,400px);order:0}
  .copy{order:1}
- .logo{width:72px;height:72px;border-radius:18px;padding:8px}
+ .logo{border-radius:16px;padding:6px 10px}
+ .logo,.logo.otl,.logo.gtl{height:56px}.logo.otl{width:140px}.logo.gtl{width:100px}
  .facts b{font-size:19px}
  .title{font-size:min(15vw,64px)}
  .ph-text{width:64%}
@@ -162,8 +167,8 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
  <div class="ph-bg" aria-hidden="true"></div>
  <div class="ph-in">
   <div class="top">
-   <div class="brand"><div class="logo"><img src="/otterside/logo.png" alt=""></div><span class="word">Otters</span></div>
-   <div class="free">Free entry</div>
+   <div class="logo otl"><img src="/otterside/otters-logo.svg" alt="Otters"></div>
+   <div class="logo gtl"><img src="/otterside/greater-than.png" alt="Greater Than"></div>
   </div>
   <div class="ph-text">
    <p class="see">See you on Saturday 12 December</p>
@@ -181,6 +186,7 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
    <ul class="facts">
     <li><b>Sat 12 Dec</b><small>2026</small></li>
     <li><b>7:30 to 9:30 PM</b><small>Quiz from 7:30 sharp</small></li>
+    <li class="wide"><b>Free entry</b><small>Hosted by CrowKnows</small></li>
    </ul>
    <div class="cta">
     <button class="btn" id="goReg">Register your team</button>
@@ -236,7 +242,7 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
  </div>
 </section>
 
-<footer><b>The Otterside</b>Saturday 12 December 2026 · 7:30 to 9:30 PM · Otters, Corjuem, Goa · Free entry</footer>
+<footer><b>The Otterside</b>Saturday 12 December 2026 · 7:30 to 9:30 PM · Otters, Corjuem, Goa · Free entry<span class="host">Hosted by CrowKnows</span></footer>
 
 <script>
 {
