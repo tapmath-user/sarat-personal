@@ -135,7 +135,9 @@ footer{background:var(--deep);color:var(--sand);text-align:center;padding:26px 1
 footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;color:var(--sand2)}
 .invite{margin-top:18px;padding-top:16px;border-top:2px dashed rgba(29,8,7,.3)}
 .invite p{margin:0 0 8px;font-weight:600}
-.form .btn.inv{margin-top:0;background:var(--sand2);color:var(--deep);border:2px solid var(--ink)}
+.form .btn.inv{margin-top:0;background:var(--sand2);color:var(--deep);border:2px solid var(--ink);animation:invpulse 1.6s ease-in-out infinite}
+@keyframes invpulse{0%,100%{transform:scale(1);box-shadow:0 6px 0 var(--ink),0 0 0 0 rgba(192,38,42,.55)}50%{transform:scale(1.04);box-shadow:0 6px 0 var(--ink),0 0 0 12px rgba(192,38,42,0)}}
+.form .btn.inv:hover,.form .btn.inv:active{animation:none}
 .form .imsg{margin:10px 0 0;min-height:1.4em;color:var(--deep)}
 
 @media(max-width:860px){.line .wrap{grid-template-columns:minmax(0,1fr)}.form{order:-1}}
