@@ -42,9 +42,8 @@ button{font:inherit;cursor:pointer}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(18px,3vw,36px);grid-column:1/-1}
 .brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,18px)}.word{font-family:var(--fut);font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1;color:var(--sand2);letter-spacing:.01em}
-.logo{height:clamp(64px,8vw,96px);border-radius:22px;background:#f1eadf;display:grid;place-items:center;padding:10px 16px;box-shadow:0 6px 0 var(--ink)}
-.logo.otl{width:calc(clamp(64px,8vw,96px)*2.6)}
-.logo.gtl{width:calc(clamp(64px,8vw,96px)*1.75);background:#000;transform:rotate(3deg);box-shadow:0 6px 0 var(--sand)}.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo{height:clamp(45px,5.6vw,67px);border-radius:0;overflow:hidden}.logo img{height:100%;width:auto;display:block}
+.logo.gtl{background:#fff}
 .free{background:var(--sand);color:var(--ink);font-weight:700;border-radius:999px;padding:8px 16px;font-size:15px;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 0 var(--ink)}
 .invited{margin:0 0 4px;font-size:clamp(14px,1.5vw,16px);font-weight:500;font-style:italic;letter-spacing:.03em;color:var(--sand2);opacity:.9}
 .kicker{font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--sand);margin:0 0 6px}
@@ -149,8 +148,7 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
  .drum{width:min(88vw,400px);order:0}
  .copy{order:1}
- .logo{border-radius:16px;padding:6px 10px}
- .logo,.logo.otl,.logo.gtl{height:56px}.logo.otl{width:140px}.logo.gtl{width:100px}
+ .logo{height:39px}
  .facts b{font-size:19px}
  .title{font-size:min(15vw,64px)}
  .ph-text{width:64%}
@@ -167,7 +165,7 @@ footer b{font-family:var(--fut);font-weight:800;font-size:22px;display:block;col
  <div class="ph-bg" aria-hidden="true"></div>
  <div class="ph-in">
   <div class="top">
-   <div class="logo otl"><img src="/otterside/otters-logo.svg" alt="Otters"></div>
+   <div class="logo rmp"><img src="/otterside/the-romp.jpg" alt="The Romp, Otters Assembly Room"></div>
    <div class="logo gtl"><img src="/otterside/greater-than.png" alt="Greater Than"></div>
   </div>
   <div class="ph-text">
