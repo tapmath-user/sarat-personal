@@ -170,8 +170,8 @@ async function practise({ el, btn, targets, key, xp = 5, onDone }) {
 
 // ---------------- views ----------------
 const NAV = [
-  ['#/', 'ముంగిలి', 'Home'], ['#/read', 'చదువు', 'Read'], ['#/play', 'ఆటలు', 'Play'], ['#/speak', 'మాటలు', 'Speak'],
-  ['#/comics', 'బొమ్మల కథలు', 'Comics'], ['#/padyalu', 'పద్యాలు', 'Poetry'], ['#/samethalu', 'సామెతలు', 'Proverbs'],
+  ['#home', 'ముంగిలి', 'Home'], ['#read', 'చదువు', 'Read'], ['#play', 'ఆటలు', 'Play'], ['#speak', 'మాటలు', 'Speak'],
+  ['#comics', 'బొమ్మల కథలు', 'Comics'], ['#padyalu', 'పద్యాలు', 'Poetry'], ['#samethalu', 'సామెతలు', 'Proverbs'],
 ];
 
 function home() {
@@ -184,21 +184,21 @@ function home() {
       <h1><span lang="te">అక్షరం</span><small>Aksharam · learn to read and speak Telugu</small></h1>
       <p class="lede">Big letters, every గుణింతం and వత్తు, words with pictures, games you can talk to, comic-strip lessons, poems and proverbs.</p>
       <div class="levelbar"><div><b lang="te">${L.te}</b> · Level ${L.n} · ${L.en}</div><div class="bar"><i style="width:${L.pct}%"></i></div><small>${P.xp} points${L.next ? ` · ${L.next - P.xp} to the next level` : ''}</small></div>
-      <div class="cta"><a class="btn hot" href="#/read/achulu">Start with అ</a><a class="btn" href="#/play">Play a game</a></div>
+      <div class="cta"><a class="btn hot" href="#read-achulu">Start with అ</a><a class="btn" href="#play">Play a game</a></div>
     </div>
     <div class="heroArt">${heroArt()}</div>
   </section>
   <section class="grid cards">
-    ${card('#/read/achulu', 'అచ్చులు', 'Vowels', '16 vowel letters, big and clear')}
-    ${card('#/read/hallulu', 'హల్లులు', 'Consonants', '36 consonants with picture words')}
-    ${card('#/read/guninthalu', 'గుణింతాలు', 'Vowel signs', 'క కా కి కీ… every combination')}
-    ${card('#/read/vattulu', 'వత్తులు', 'Conjuncts', 'Letters that stack: క్క, ప్ర, స్త')}
-    ${card('#/read/words', 'పదాలు', 'Words', 'Family, food, animals, numbers')}
-    ${card('#/play', 'ఆటలు', 'Games', 'Quizzes and talking games', 'warm')}
-    ${card('#/speak', 'మాటలు', 'Speak', 'Phrases to say into the mic', 'warm')}
-    ${card('#/comics', 'బొమ్మల కథలు', 'Comics', 'Little stories that teach', 'warm')}
-    ${card('#/padyalu', 'పద్యాలు', 'Poetry', 'Vemana, Sumati, Gurajada', 'deep')}
-    ${card('#/samethalu', 'సామెతలు', 'Proverbs', `${SAMETHALU.length} sayings and their meanings`, 'deep')}
+    ${card('#read-achulu', 'అచ్చులు', 'Vowels', '16 vowel letters, big and clear')}
+    ${card('#read-hallulu', 'హల్లులు', 'Consonants', '36 consonants with picture words')}
+    ${card('#read-guninthalu', 'గుణింతాలు', 'Vowel signs', 'క కా కి కీ… every combination')}
+    ${card('#read-vattulu', 'వత్తులు', 'Conjuncts', 'Letters that stack: క్క, ప్ర, స్త')}
+    ${card('#read-words', 'పదాలు', 'Words', 'Family, food, animals, numbers')}
+    ${card('#play', 'ఆటలు', 'Games', 'Quizzes and talking games', 'warm')}
+    ${card('#speak', 'మాటలు', 'Speak', 'Phrases to say into the mic', 'warm')}
+    ${card('#comics', 'బొమ్మల కథలు', 'Comics', 'Little stories that teach', 'warm')}
+    ${card('#padyalu', 'పద్యాలు', 'Poetry', 'Vemana, Sumati, Gurajada', 'deep')}
+    ${card('#samethalu', 'సామెతలు', 'Proverbs', `${SAMETHALU.length} sayings and their meanings`, 'deep')}
   </section>
   ${sametaOfTheDay()}
   <section class="badges">
@@ -218,11 +218,11 @@ function readHub() {
   return `<h1 class="pageTitle"><span lang="te">చదువు</span> Read</h1>
   <p class="intro">Tap any letter to see it full-screen, hear it and say it back. Start with vowels, then consonants, then how they combine.</p>
   <div class="grid tiles">
-    ${t('#/read/achulu', 'అచ్చులు', 'Vowels · 16', 'అ ఆ')}
-    ${t('#/read/hallulu', 'హల్లులు', 'Consonants · 36', 'క ఖ')}
-    ${t('#/read/guninthalu', 'గుణింతాలు', 'Consonant + vowel sign', 'కా కి')}
-    ${t('#/read/vattulu', 'వత్తులు', 'Stacked letters', 'క్క ప్ర')}
-    ${t('#/read/words', 'పదాలు', 'Picture words', 'అమ్మ')}
+    ${t('#read-achulu', 'అచ్చులు', 'Vowels · 16', 'అ ఆ')}
+    ${t('#read-hallulu', 'హల్లులు', 'Consonants · 36', 'క ఖ')}
+    ${t('#read-guninthalu', 'గుణింతాలు', 'Consonant + vowel sign', 'కా కి')}
+    ${t('#read-vattulu', 'వత్తులు', 'Stacked letters', 'క్క ప్ర')}
+    ${t('#read-words', 'పదాలు', 'Picture words', 'అమ్మ')}
   </div>`;
 }
 
@@ -240,7 +240,7 @@ function lettersView(kind) {
   } else groups = `<div class="grid letters">${list.map((x, i) => letterTile(x, i)).join('')}</div>`;
   return `<h1 class="pageTitle"><span lang="te">${title[0]}</span> ${title[1]}</h1>
   <p class="intro">${note}</p>
-  <div class="row"><button class="btn" data-slate="${kind}" data-i="0">▶ Go through them full-screen</button><a class="btn" href="#/play/letters">Play the letter game</a></div>
+  <div class="row"><button class="btn" data-slate="${kind}" data-i="0">▶ Go through them full-screen</button><a class="btn" href="#play-letters">Play the letter game</a></div>
   ${groups}`;
 }
 function letterTile(x, i) {
@@ -260,7 +260,7 @@ function guninthalu() {
   <p class="intro">A consonant on its own carries “a”. Add a vowel sign (a <i>gunintham</i> mark) and the vowel changes: క ka, కా kā, కి ki… Pick a consonant:</p>
   <div class="consPick" role="tablist">${HALLULU.map(h => `<button lang="te" class="${h.l === gCons ? 'on' : ''}" data-gcons="${h.l}" aria-pressed="${h.l === gCons}">${h.l}</button>`).join('')}</div>
   <div class="grid gun">${forms.map((f, i) => `<button class="gtile" data-gslate="${i}"><span class="L" lang="te">${f.big}</span><span class="r">${f.r}</span><small lang="te">${f.name}</small></button>`).join('')}</div>
-  <div class="row"><button class="btn" data-gslate="0">▶ Full-screen, one by one</button><a class="btn" href="#/play/gunintham">Play the gunintham game</a></div>
+  <div class="row"><button class="btn" data-gslate="0">▶ Full-screen, one by one</button><a class="btn" href="#play-gunintham">Play the gunintham game</a></div>
   ${words.length ? `<h2>Words with <span lang="te">${gCons}</span></h2><div class="grid words">${words.map(([w, r, e]) => wordCard([w, r, e, ''], true)).join('')}</div>` : ''}
   <details class="marks"><summary>The vowel signs and their names</summary>
   <table><thead><tr><th>Vowel</th><th>Sign</th><th>Name</th><th>On ${gCons}</th></tr></thead><tbody>
@@ -299,7 +299,7 @@ function toggles() {
 function speakView() {
   return `<h1 class="pageTitle"><span lang="te">మాటలు</span> Speak</h1>
   <p class="intro">Everyday spoken Telugu. Listen, then tap 🎤 and say it. Your browser turns your voice into text and the app checks how close you were. ${canListen ? '' : `<b class="warn">${LISTEN_ERRORS.unsupported}</b>`}</p>
-  <div class="row"><a class="btn hot" href="#/play/chat">🦜 Have a conversation with Chilakamma</a><a class="btn" href="#/play/speak">🎤 Speaking game</a></div>
+  <div class="row"><a class="btn hot" href="#play-chat">🦜 Have a conversation with Chilakamma</a><a class="btn" href="#play-speak">🎤 Speaking game</a></div>
   ${toggles()}
   <div class="phrases">${PHRASES.map(([t, r, e]) => `<div class="phrase"><button class="pte linky" lang="te" data-wbig="${esc(t)}" data-r="${esc(r)}" data-en="${esc(e)}">${esc(t)}</button>${rom(r)}${eng(e)}<div class="row">${speakBtn(t)}${micBtn(t, r, e)}</div></div>`).join('')}</div>`;
 }
@@ -308,7 +308,7 @@ function speakView() {
 function comicsView() {
   return `<h1 class="pageTitle"><span lang="te">బొమ్మల కథలు</span> Comics</h1>
   <p class="intro">Short picture stories with Seetha, little Bujji, Chilakamma the parrot and a clever crow. Tap any speech bubble to hear it.</p>
-  <div class="grid comicList">${COMICS.map(c => `<a class="comicCard ${P.comics.includes(c.id) ? 'read' : ''}" href="#/comics/${c.id}"><div class="thumb"><svg viewBox="0 0 400 300">${c.panels[0].art}</svg></div><b lang="te">${c.te}</b><span>${c.en}</span><small>${c.level}${P.comics.includes(c.id) ? ' · read ✓' : ''}</small></a>`).join('')}</div>`;
+  <div class="grid comicList">${COMICS.map(c => `<a class="comicCard ${P.comics.includes(c.id) ? 'read' : ''}" href="#comics-${c.id}"><div class="thumb"><svg viewBox="0 0 400 300">${c.panels[0].art}</svg></div><b lang="te">${c.te}</b><span>${c.en}</span><small>${c.level}${P.comics.includes(c.id) ? ' · read ✓' : ''}</small></a>`).join('')}</div>`;
 }
 function comicView(id) {
   const c = COMICS.find(x => x.id === id);
@@ -317,7 +317,7 @@ function comicView(id) {
   const bubble = b => `<button class="bubble ${b.cap ? 'cap' : ''}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%" data-say="${esc(b.te)}">${b.who ? `<span class="who" lang="te">${b.who}</span>` : ''}<span class="bt" lang="te">${esc(b.te)}</span>${P.roman ? `<span class="br">${esc(b.r)}</span>` : ''}${P.english ? `<span class="be">${esc(b.en)}</span>` : ''}</button>`;
   const lines = c.panels.flatMap(p => p.b);
   const i = COMICS.indexOf(c);
-  return `<a class="back" href="#/comics">← All comics</a>
+  return `<a class="back" href="#comics">← All comics</a>
   <h1 class="pageTitle comicTitle"><span lang="te">${c.te}</span> ${c.en}</h1>
   ${toggles()}
   <div class="strip">${c.panels.map((p, n) => `<figure class="panel"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${p.art}</svg>${p.b.map(bubble).join('')}<span class="pn">${n + 1}</span></figure>`).join('')}</div>
@@ -325,7 +325,7 @@ function comicView(id) {
   <div class="lesson"><b>Learn from this strip:</b> ${c.lesson}</div>
   <h2>Say the lines</h2>
   <div class="phrases">${lines.map(b => `<div class="phrase"><span class="pte" lang="te">${esc(b.te)}</span>${rom(b.r)}${eng(b.en)}<div class="row">${speakBtn(b.te)}${micBtn(b.te, b.r, b.en)}</div></div>`).join('')}</div>
-  <div class="row pager">${i > 0 ? `<a class="btn" href="#/comics/${COMICS[i - 1].id}">← ${COMICS[i - 1].en}</a>` : ''}${i < COMICS.length - 1 ? `<a class="btn hot" href="#/comics/${COMICS[i + 1].id}">Next: ${COMICS[i + 1].en} →</a>` : ''}</div>`;
+  <div class="row pager">${i > 0 ? `<a class="btn" href="#comics-${COMICS[i - 1].id}">← ${COMICS[i - 1].en}</a>` : ''}${i < COMICS.length - 1 ? `<a class="btn hot" href="#comics-${COMICS[i + 1].id}">Next: ${COMICS[i + 1].en} →</a>` : ''}</div>`;
 }
 
 // ---------------- poetry and proverbs ----------------
@@ -346,7 +346,7 @@ function padyaluView() {
 function samethaluView() {
   return `<h1 class="pageTitle"><span lang="te">సామెతలు</span> Proverbs</h1>
   <p class="intro">Samethalu are the folk wisdom of Telugu speech: short, rhythmic and often funny. Tap a card to reveal what it means.</p>
-  <div class="row"><a class="btn" href="#/play/sametha">Play “finish the proverb”</a></div>
+  <div class="row"><a class="btn" href="#play-sametha">Play “finish the proverb”</a></div>
   ${toggles()}
   <div class="grid sams">${SAMETHALU.map(([t, r, lit, mean], i) => `
     <div class="sam" data-flip="${i}" tabindex="0">
@@ -369,7 +369,7 @@ const GAMES = [
 function playHub() {
   return `<h1 class="pageTitle"><span lang="te">ఆటలు</span> Play</h1>
   <p class="intro">Ten questions a round. Right answers earn points, levels and badges. The 🎤 games listen to you speak Telugu.</p>
-  <div class="grid games">${GAMES.map(([id, te, en, d]) => `<a class="game ${id === 'speak' || id === 'chat' ? 'voice' : ''}" href="#/play/${id}"><span class="te" lang="te">${te}</span><b>${en}</b><small>${d}</small>${id === 'speak' || id === 'chat' ? '<em>🎤 voice</em>' : ''}</a>`).join('')}</div>`;
+  <div class="grid games">${GAMES.map(([id, te, en, d]) => `<a class="game ${id === 'speak' || id === 'chat' ? 'voice' : ''}" href="#play-${id}"><span class="te" lang="te">${te}</span><b>${en}</b><small>${d}</small>${id === 'speak' || id === 'chat' ? '<em>🎤 voice</em>' : ''}</a>`).join('')}</div>`;
 }
 
 const ALL_WORDS = WORD_GROUPS.flatMap(g => g.words);
@@ -414,7 +414,7 @@ function gameView(kind) {
   if (kind === 'speak') return speakGame();
   if (kind === 'chat') return chatGame();
   G = { kind, Q: makeQuestions(kind), i: 0, score: 0, answered: false, achulu: new Set() };
-  return `<a class="back" href="#/play">← All games</a><h1 class="pageTitle"><span lang="te">${meta[1]}</span> ${meta[2]}</h1><div id="game" class="gameBox"></div>`;
+  return `<a class="back" href="#play">← All games</a><h1 class="pageTitle"><span lang="te">${meta[1]}</span> ${meta[2]}</h1><div id="game" class="gameBox"></div>`;
 }
 function drawQ() {
   const box = $('#game'); if (!box || !G) return;
@@ -451,7 +451,7 @@ function endGame(box) {
   if (ach) award('achulu');
   const msg = G.score >= 9 ? 'అద్భుతం! Outstanding!' : G.score >= 7 ? 'చాలా బాగుంది! Very good!' : G.score >= 4 ? 'బాగుంది! Good going.' : 'పరవాలేదు! Keep practising.';
   box.innerHTML = `<div class="end"><svg viewBox="0 0 100 120" class="endParrot">${parrot({ x: 0, y: 0, s: 1, talk: true })}</svg><div><div class="bigScore">${G.score}<small>/10</small></div><p class="te" lang="te">${msg.split('!')[0]}!</p><p>${msg.split('!').slice(1).join('!')}</p>
-  <div class="row"><button class="btn hot" data-again="${G.kind}">Play again</button><a class="btn" href="#/play">Other games</a></div></div></div>`;
+  <div class="row"><button class="btn hot" data-again="${G.kind}">Play again</button><a class="btn" href="#play">Other games</a></div></div></div>`;
 }
 
 // Speaking game: read the word, say it.
@@ -459,7 +459,7 @@ function speakGame() {
   const pool = shuffle([...ALL_WORDS.map(w => [w[0], w[1], w[2], w[3]]), ...PHRASES.slice(0, 10).map(p => [p[0], p[1], p[2], '💬'])]).slice(0, 10);
   G = { kind: 'speak', Q: pool, i: 0, score: 0 };
   setTimeout(drawSpeak);
-  return `<a class="back" href="#/play">← All games</a><h1 class="pageTitle"><span lang="te">పలుకు</span> Say it!</h1>
+  return `<a class="back" href="#play">← All games</a><h1 class="pageTitle"><span lang="te">పలుకు</span> Say it!</h1>
   <p class="intro">Read the word out loud. Two stars or more scores a point. ${canListen ? 'Tap 🎤 then speak.' : `<b class="warn">${LISTEN_ERRORS.unsupported}</b>`}</p>
   <div id="game" class="gameBox"></div>`;
 }
@@ -485,7 +485,7 @@ function drawSpeak() {
 function chatGame() {
   G = { kind: 'chat', i: 0, score: 0 };
   setTimeout(() => { drawChat(); });
-  return `<a class="back" href="#/play">← All games</a><h1 class="pageTitle"><span lang="te">చిలకమ్మతో మాటలు</span> Chat with Chilakamma</h1>
+  return `<a class="back" href="#play">← All games</a><h1 class="pageTitle"><span lang="te">చిలకమ్మతో మాటలు</span> Chat with Chilakamma</h1>
   <p class="intro">Chilakamma asks, you answer out loud. Not sure what to say? Peek at the hint.</p>
   <div class="chatWrap"><svg class="chatParrot" viewBox="0 0 100 120">${parrot({ talk: true })}</svg><div id="chat" class="chat" aria-live="polite"></div></div>
   <div id="chatCtl" class="row center"></div>`;
@@ -497,7 +497,7 @@ function drawChat() {
     award('chat'); addXP(20);
     box.insertAdjacentHTML('beforeend', `<div class="msg them"><span lang="te">భలే! మీరు తెలుగు బాగా మాట్లాడుతున్నారు!</span><small>Wonderful! You speak Telugu well!</small></div>`);
     say('భలే! మీరు తెలుగు బాగా మాట్లాడుతున్నారు!');
-    ctl.innerHTML = '<a class="btn hot" href="#/play/chat" data-again="chat">Talk again</a><a class="btn" href="#/play">Other games</a>';
+    ctl.innerHTML = '<a class="btn hot" href="#play-chat" data-again="chat">Talk again</a><a class="btn" href="#play">Other games</a>';
     return;
   }
   const d = DIALOGUE[G.i];
@@ -533,9 +533,10 @@ function drawChat() {
 // ---------------- router ----------------
 function route() {
   stopListening();
-  if (canSpeak) speechSynthesis.cancel();
-  const h = location.hash || '#/';
-  const [, a = '', b = ''] = h.replace(/^#/, '').split('/');
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  // Hashes look like #read-achulu (older #read-achulu links still work).
+  const h = (location.hash || '').replace(/^#\/?/, '').replace(/^home$/, '');
+  const [a = '', b = ''] = h.split(/[\/-]/);
   let html;
   if (!a) html = home();
   else if (a === 'read' && !b) html = readHub();
@@ -552,7 +553,7 @@ function route() {
   else if (a === 'samethalu') html = samethaluView();
   else html = home();
   app.innerHTML = html;
-  document.querySelectorAll('nav.main a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#/' + a || (x.getAttribute('href') === '#/' && !a) || (a === 'read' && x.getAttribute('href') === '#/read')));
+  document.querySelectorAll('nav.main a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (a || 'home')));
   if (G && a === 'play' && b && b !== 'speak' && b !== 'chat') drawQ();
   document.querySelector('nav.main a.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   window.scrollTo(0, 0);
@@ -578,7 +579,7 @@ document.addEventListener('click', e => {
   if (d.gcons) { gCons = d.gcons; app.innerHTML = guninthalu(); return; }
   if (d.wgroup) { wGroup = d.wgroup; app.innerHTML = wordsView(); return; }
   if (d.opt !== undefined) { answer(+d.opt); return; }
-  if (d.again) { e.preventDefault(); if (location.hash === '#/play/' + d.again) route(); else location.hash = '#/play/' + d.again; return; }
+  if (d.again) { e.preventDefault(); if (location.hash === '#play-' + d.again) route(); else location.hash = '#play-' + d.again; return; }
   if (d.flip !== undefined) { t.classList.toggle('flipped'); return; }
 });
 document.addEventListener('change', e => {

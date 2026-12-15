@@ -3,8 +3,16 @@
 // browser maker's speech service. Speaking (synthesis) needs a Telugu voice on the device.
 
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-export const canListen = !!Rec;
-export const canSpeak = 'speechSynthesis' in window;
+export let canListen = !!Rec;
+export let canSpeak = 'speechSynthesis' in window;
+
+// Inside a Claude artifact the browser's mic and voices are sandboxed; use Claude's
+// dictation and voice capabilities there when they are offered.
+let dict = null, tts = null;
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('dictation').then(d => { if (d) { dict = d; canListen = true; } }).catch(() => {});
+  window.claude.use('tts').then(t => { if (t) { tts = t; canSpeak = true; } }).catch(() => {});
+}
 
 let voices = [];
 function loadVoices() {
@@ -21,14 +29,16 @@ export function teluguVoice() {
 }
 
 export function hasTeluguVoice() {
+  if (tts) return true;
   loadVoices();
   return !!teluguVoice();
 }
 
 // Speak Telugu text. Resolves when done (or right away if speech is unavailable).
 export function say(text, { rate = 0.85 } = {}) {
+  if (tts) return tts.speak(text, { language: 'te', rate: Math.max(0.7, rate) }).then(() => true, () => false);
   return new Promise(resolve => {
-    if (!canSpeak) return resolve(false);
+    if (!('speechSynthesis' in window)) return resolve(false);
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'te-IN';
@@ -45,7 +55,31 @@ export function say(text, { rate = 0.85 } = {}) {
 
 let active = null;
 // Listen once. Resolves with { ok, alts: [transcripts], error }.
+let dictWire = null;
+function listenDictation() {
+  return new Promise(resolve => {
+    let text = '', partial = '', done = false, quiet;
+    const finish = res => { if (done) return; done = true; clearTimeout(quiet); clearTimeout(cap); dictWire = null; resolve(res); };
+    const settle = () => { clearTimeout(quiet); quiet = setTimeout(() => { dict.stop().catch(() => {}); finish(text || partial ? { ok: true, alts: [(text || partial).trim()] } : { ok: false, error: 'no-speech', alts: [] }); }, 1600); };
+    const cap = setTimeout(() => { dict.stop().catch(() => {}); finish(text || partial ? { ok: true, alts: [(text || partial).trim()] } : { ok: false, error: 'no-speech', alts: [] }); }, 12000);
+    dictWire = {
+      partial: t => { partial = t; settle(); },
+      final: t => { text += ' ' + t; partial = ''; settle(); },
+      state: ({ state, reason }) => { if (state === 'idle' && reason && reason !== 'stopped') finish(text || partial ? { ok: true, alts: [(text || partial).trim()] } : { ok: false, error: 'no-speech', alts: [] }); },
+    };
+    dict.start().catch(err => finish({ ok: false, error: (err && err.code) === 'not_granted' ? 'not-allowed' : 'start-failed', alts: [] }));
+  });
+}
+let wired = false;
+function wireDictation() {
+  if (wired || !dict) return; wired = true;
+  dict.onPartial(({ text }) => dictWire && dictWire.partial(text || ''));
+  dict.onFinal(({ text }) => dictWire && dictWire.final(text || ''));
+  dict.onState(s => dictWire && dictWire.state(s));
+}
+
 export function listen({ lang = 'te-IN', onStart } = {}) {
+  if (dict) { wireDictation(); return listenDictation(); }
   return new Promise(resolve => {
     if (!Rec) return resolve({ ok: false, error: 'unsupported', alts: [] });
     if (active) { try { active.abort(); } catch {} }
@@ -71,6 +105,7 @@ export function listen({ lang = 'te-IN', onStart } = {}) {
 }
 
 export function stopListening() {
+  if (dict && dictWire) { dict.stop().catch(() => {}); }
   if (active) { try { active.stop(); } catch {} }
 }
 
