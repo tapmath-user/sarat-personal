@@ -2,5 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "redirects": [{ "source": "/otterside/", "destination": "/otterside", "permanent": true }]
+  "redirects": [
+    { "source": "/otterside/", "destination": "/otterside", "permanent": true },
+    { "source": "/telugu/", "destination": "/telugu", "permanent": true }
+  ]
 }
