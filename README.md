@@ -6,6 +6,7 @@ Live sites deployed to the Vercel project `sarat-personal`. Each site gets its o
 | --- | --- |
 | `/` | Index of sites |
 | `/otterside` | The Otterside, a music quiz night poster with live team registration |
+| `/telugu` | Aksharam, a Telugu reading and speaking app (letters, guninthalu, vattulu, games with the mic, comics, poetry, proverbs) |
 
 ## Layout
 
@@ -26,3 +27,13 @@ Live sites deployed to the Vercel project `sarat-personal`. Each site gets its o
   - `maxTeams` (number): cap on registrations.
   - `closedMessage` (string): shown when closed.
   - `adminKey` (string): open `/otterside?admin=<adminKey>` to get remove buttons on teams.
+
+### Aksharam (Telugu)
+
+Static, no server code. Everything lives in `public/telugu/`:
+
+- `data.js`: letters, vowel signs, vattulu, words, phrases, the Chilakamma dialogue, padyalu and samethalu.
+- `comics.js`: the comic strips (scene art plus speech bubbles placed in %).
+- `art.js`: the original SVG illustrations (Seetha, Bujji, Chilakamma the parrot, the crow, props).
+- `speech.js`: Web Speech API wrappers. Listening uses `te-IN` speech recognition (Chrome, Edge, Safari); playback uses a Telugu voice if the device has one.
+- Progress (points, streak, badges) is kept in the browser's localStorage under `aksharam.v1`, so no storage is used.
