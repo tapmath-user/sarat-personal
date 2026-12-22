@@ -28,15 +28,82 @@ export function teluguVoice() {
   return voices.find(v => /^te(-|_|$)/i.test(v.lang)) || null;
 }
 
+// On the website, devices without a Telugu voice get speech from /api/telugu/tts instead.
+const serverVoice = !window.claude && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) || /[?&]servervoice/.test(location.search);
+if (serverVoice) canSpeak = true;
+const player = typeof Audio !== 'undefined' ? new Audio() : null;
+// iPad and iPhone only let a page play sound after a tap: play a silent clip on the first one.
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let unlocked = false;
+export function unlockAudio() {
+  if (unlocked || !player) return;
+  unlocked = true;
+  try { player.src = SILENT; const p = player.play(); p && p.catch(() => {}); } catch {}
+  try { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch {}
+}
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
+
 export function hasTeluguVoice() {
-  if (tts) return true;
+  if (tts || serverVoice) return true;
   loadVoices();
   return !!teluguVoice();
 }
+export function voiceSource() {
+  if (tts) return 'claude';
+  loadVoices();
+  if (teluguVoice()) return 'device';
+  if (serverVoice) return 'server';
+  return 'none';
+}
 
-// Speak Telugu text. Resolves when done (or right away if speech is unavailable).
-export function say(text, { rate = 0.85 } = {}) {
+function chunks(text) {
+  const out = [];
+  for (const part of text.split(/(?<=[.!?।\n])\s+/)) {
+    let p = part.trim();
+    while (p.length > 170) { const cut = p.lastIndexOf(' ', 170) > 40 ? p.lastIndexOf(' ', 170) : 170; out.push(p.slice(0, cut)); p = p.slice(cut).trim(); }
+    if (p) out.push(p);
+  }
+  return out;
+}
+function playClip(text, rate) {
+  return new Promise(resolve => {
+    if (!player) return resolve(false);
+    const done = ok => { player.onended = player.onerror = null; clearTimeout(t); resolve(ok); };
+    player.onended = () => done(true);
+    player.onerror = () => done(false);
+    player.src = '/api/telugu/tts?q=' + encodeURIComponent(text);
+    player.playbackRate = Math.max(0.6, Math.min(1.2, rate / 0.85));
+    const t = setTimeout(() => done(true), 20000);
+    const p = player.play();
+    if (p) p.catch(() => done(false));
+  });
+}
+let sayToken = 0;
+export function stopSpeaking() {
+  sayToken++;
+  try { player && player.pause(); } catch {}
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+  try { tts && tts.stop(); } catch {}
+}
+
+// Speak Telugu text. Resolves (true if it was spoken) when done.
+export async function say(text, { rate = 0.85 } = {}) {
   if (tts) return tts.speak(text, { language: 'te', rate: Math.max(0.7, rate) }).then(() => true, () => false);
+  loadVoices();
+  if (!teluguVoice() && serverVoice) {
+    const my = ++sayToken;
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+    let ok = true;
+    for (const c of chunks(text)) {
+      if (my !== sayToken) return false;
+      ok = await playClip(c, rate) && ok;
+      if (!ok) break;
+    }
+    if (ok) return true;
+  }
+  return synth(text, rate);
+}
+function synth(text, rate) {
   return new Promise(resolve => {
     if (!('speechSynthesis' in window)) return resolve(false);
     speechSynthesis.cancel();

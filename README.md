@@ -35,5 +35,7 @@ Static, no server code. Everything lives in `public/telugu/`:
 - `data.js`: letters, vowel signs, vattulu, words, phrases, the Chilakamma dialogue, padyalu and samethalu.
 - `comics.js`: the comic strips (scene art plus speech bubbles placed in %).
 - `art.js`: the original SVG illustrations (Seetha, Bujji, Chilakamma the parrot, the crow, props).
+- `voice.js`: the voice-first layer: the “Learn by talking” tutor at `#talk`, voice commands (మళ్ళీ, తరువాత, ఆపు) and the floating 🎙️ button that goes to a section or opens a word you say.
 - `speech.js`: Web Speech API wrappers. Listening uses `te-IN` speech recognition (Chrome, Edge, Safari); playback uses a Telugu voice if the device has one.
-- Progress (points, streak, badges) is kept in the browser's localStorage under `aksharam.v1`, so no storage is used.
+- `api/telugu/tts.js`: Telugu speech for devices with no Telugu voice (most iPads). It fetches each clip once from Google Translate's speech endpoint and caches it in Blob under `telugu/tts/<hash>.mp3`.
+- Progress (points, streak, badges, hands-free setting) is kept in the browser's localStorage under `aksharam.v1`.
