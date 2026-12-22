@@ -1,7 +1,8 @@
 import { ACHULU, HALLULU, MARKS, GUNINTHAM_WORDS, VATTULU, WORD_GROUPS, PHRASES, DIALOGUE, PADYALU, SAMETHALU } from './data.js';
 import { COMICS } from './comics.js';
 import { heroArt, parrot, seetha, bujji, crow } from './art.js';
-import { say, listen, stopListening, grade, canListen, canSpeak, hasTeluguVoice, LISTEN_ERRORS } from './speech.js';
+import { say, listen, stopListening, stopSpeaking, grade, canListen, canSpeak, hasTeluguVoice, LISTEN_ERRORS } from './speech.js';
+import { initVoice, talkView, bindTalk, stopTalk, voiceButton, bindVoiceButton, deviceInfo } from './voice.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -106,7 +107,7 @@ function openSlate(items, i = 0) {
   $('#slate .close').focus();
 }
 function closeSlate() {
-  stopListening();
+  stopListening(); stopSpeaking();
   $('#slate').hidden = true; slate = null;
   document.body.classList.remove('locked');
 }
@@ -132,16 +133,30 @@ function drawSlate() {
       ${canSpeak ? `<button class="btn" data-say="${esc(it.say || it.big)}">🔊 Listen</button>` : ''}
       <button class="btn hot" id="slateMic">🎤 Say it</button>
     </div>
+    <label class="hands"><input type="checkbox" id="slateHands" ${P.hands !== false ? 'checked' : ''}> Hands-free: listen and move on by voice</label>
     <div class="heard" id="slateHeard" aria-live="polite"></div>`;
   $('#slate .prev').disabled = slate.i === 0;
   $('#slate .next').disabled = slate.i === slate.items.length - 1;
-  $('#slateMic').onclick = () => practise({ el: $('#slateHeard'), btn: $('#slateMic'), targets: [it.say || it.big, ...(it.alts || [])], key: it.big });
+  const mine = slate;
+  const idx = slate.i;
+  const still = () => slate === mine && slate.i === idx && !$('#slate').hidden;
+  const go = () => practise({ el: $('#slateHeard'), btn: $('#slateMic'), targets: [it.say || it.big, ...(it.alts || [])], key: it.big, onDone: stars => {
+    // Hands-free: after a good answer, move on to the next letter by itself.
+    if (stars >= 2 && P.hands !== false && still() && slate.i < slate.items.length - 1) setTimeout(() => still() && stepSlate(1), 1400);
+  } });
+  $('#slateMic').onclick = () => { stopSpeaking(); go(); };
+  $('#slateHands').onchange = e => { P.hands = e.target.checked; save(); };
+  // Voice-first: read the item aloud, then (hands-free) listen for the learner's turn.
+  (async () => {
+    await say(it.say || it.big);
+    if (still() && P.hands !== false && canListen && !$('#slateMic').disabled) go();
+  })();
 }
 function stepSlate(d) {
   if (!slate) return;
   const n = slate.i + d;
   if (n < 0 || n >= slate.items.length) return;
-  stopListening(); slate.i = n; drawSlate();
+  stopListening(); stopSpeaking(); slate.i = n; drawSlate();
 }
 
 // Mic practice used everywhere: listen, grade, show what was heard.
@@ -170,7 +185,7 @@ async function practise({ el, btn, targets, key, xp = 5, onDone }) {
 
 // ---------------- views ----------------
 const NAV = [
-  ['#home', 'ముంగిలి', 'Home'], ['#read', 'చదువు', 'Read'], ['#play', 'ఆటలు', 'Play'], ['#speak', 'మాటలు', 'Speak'],
+  ['#home', 'ముంగిలి', 'Home'], ['#talk', 'మాట్లాడు', 'Talk'], ['#read', 'చదువు', 'Read'], ['#play', 'ఆటలు', 'Play'], ['#speak', 'మాటలు', 'Speak'],
   ['#comics', 'బొమ్మల కథలు', 'Comics'], ['#padyalu', 'పద్యాలు', 'Poetry'], ['#samethalu', 'సామెతలు', 'Proverbs'],
 ];
 
@@ -184,11 +199,12 @@ function home() {
       <h1><span lang="te">అక్షరం</span><small>Aksharam · learn to read and speak Telugu</small></h1>
       <p class="lede">Big letters, every గుణింతం and వత్తు, words with pictures, games you can talk to, comic-strip lessons, poems and proverbs.</p>
       <div class="levelbar"><div><b lang="te">${L.te}</b> · Level ${L.n} · ${L.en}</div><div class="bar"><i style="width:${L.pct}%"></i></div><small>${P.xp} points${L.next ? ` · ${L.next - P.xp} to the next level` : ''}</small></div>
-      <div class="cta"><a class="btn hot" href="#read-achulu">Start with అ</a><a class="btn" href="#play">Play a game</a></div>
+      <div class="cta"><a class="btn hot" href="#talk">🎙️ Learn by talking</a><a class="btn" href="#read-achulu">Start with అ</a><a class="btn" href="#play">Play a game</a></div>
     </div>
     <div class="heroArt">${heroArt()}</div>
   </section>
   <section class="grid cards">
+    ${card('#talk', 'మాట్లాడి నేర్చుకో', 'Learn by talking', 'Seetha speaks, you answer out loud, hands-free', 'warm')}
     ${card('#read-achulu', 'అచ్చులు', 'Vowels', '16 vowel letters, big and clear')}
     ${card('#read-hallulu', 'హల్లులు', 'Consonants', '36 consonants with picture words')}
     ${card('#read-guninthalu', 'గుణింతాలు', 'Vowel signs', 'క కా కి కీ… every combination')}
@@ -299,7 +315,7 @@ function toggles() {
 function speakView() {
   return `<h1 class="pageTitle"><span lang="te">మాటలు</span> Speak</h1>
   <p class="intro">Everyday spoken Telugu. Listen, then tap 🎤 and say it. Your browser turns your voice into text and the app checks how close you were. ${canListen ? '' : `<b class="warn">${LISTEN_ERRORS.unsupported}</b>`}</p>
-  <div class="row"><a class="btn hot" href="#play-chat">🦜 Have a conversation with Chilakamma</a><a class="btn" href="#play-speak">🎤 Speaking game</a></div>
+  <div class="row"><a class="btn hot" href="#talk">🎙️ Learn by talking with Seetha</a><a class="btn" href="#play-chat">🦜 Have a conversation with Chilakamma</a><a class="btn" href="#play-speak">🎤 Speaking game</a></div>
   ${toggles()}
   <div class="phrases">${PHRASES.map(([t, r, e]) => `<div class="phrase"><button class="pte linky" lang="te" data-wbig="${esc(t)}" data-r="${esc(r)}" data-en="${esc(e)}">${esc(t)}</button>${rom(r)}${eng(e)}<div class="row">${speakBtn(t)}${micBtn(t, r, e)}</div></div>`).join('')}</div>`;
 }
@@ -533,7 +549,7 @@ function drawChat() {
 // ---------------- router ----------------
 function route() {
   stopListening();
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopSpeaking(); stopTalk();
   // Hashes look like #read-achulu (older #read-achulu links still work).
   const h = (location.hash || '').replace(/^#\/?/, '').replace(/^home$/, '');
   const [a = '', b = ''] = h.split(/[\/-]/);
@@ -545,6 +561,7 @@ function route() {
   else if (a === 'read' && b === 'vattulu') html = vattulu();
   else if (a === 'read' && b === 'words') html = wordsView();
   else if (a === 'speak') html = speakView();
+  else if (a === 'talk') html = talkView();
   else if (a === 'play' && !b) html = playHub();
   else if (a === 'play') html = gameView(b);
   else if (a === 'comics' && b) html = comicView(b);
@@ -555,6 +572,7 @@ function route() {
   app.innerHTML = html;
   document.querySelectorAll('nav.main a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (a || 'home')));
   if (G && a === 'play' && b && b !== 'speak' && b !== 'chat') drawQ();
+  if (a === 'talk') bindTalk();
   document.querySelector('nav.main a.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   window.scrollTo(0, 0);
 }
@@ -607,5 +625,8 @@ $('#slate').addEventListener('touchend', e => { if (tx === null) return; const d
 
 $('nav.main').innerHTML = NAV.map(([h, te, en]) => `<a href="${h}"><span lang="te">${te}</span><small>${en}</small></a>`).join('');
 window.addEventListener('hashchange', route);
+document.body.insertAdjacentHTML('beforeend', voiceButton());
+initVoice({ P, save, addXP, markSpoken, toast, openSlate, letterItem });
+bindVoiceButton();
 renderStats();
 route();
